@@ -231,6 +231,7 @@
                 clang
                 xclip
                 harper
+                typos-lsp
                 kubectl
               ];
 
