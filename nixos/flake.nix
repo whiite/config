@@ -2,11 +2,11 @@
   description = "NixOS VM configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
-    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs =
@@ -328,10 +328,10 @@
               # Stop docker running until needed
               systemd.services.docker.wantedBy = lib.mkForce [ ];
 
-              services.journald = {
-                storage = "volatile";
+              services.journald.settings.Journal = {
+                Storage = "volatile";
                 # Cap RAM usage so the volatile journal can't crowd out the VM's RAM
-                extraConfig = "RuntimeMaxUse=64M";
+                RuntimeMaxUse = "64M";
               };
 
               # Rotate logs daily instead of hourly — one host-visible wakeup per day
