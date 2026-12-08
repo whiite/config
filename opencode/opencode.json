@@ -5,7 +5,7 @@
   "lsp": true,
   "agent": {
     "plan": {
-      "model": "ollama/glm-5.3:cloud"
+      "model": "ollama/glm-5.4:cloud"
     },
     "build": {
       "model": "ollama/deepseek-v4.1-flash:cloud"
@@ -22,8 +22,8 @@
         "gemma4:31b-cloud": {
           "name": "Gemma4 Cloud"
         },
-        "glm-5.2:cloud": {
-          "name": "GLM-5.2"
+        "glm-5.4:cloud": {
+          "name": "GLM-5.4"
         },
         "glm-5.3:cloud": {
           "name": "GLM-5.3"
