@@ -67,14 +67,15 @@ if vim.env.SSH_CONNECTION ~= nil and vim.env.TERM ~= "xterm-rex" then
 			["*"] = require("vim.ui.clipboard.osc52").paste("*"),
 		},
 	}
-elseif (vim.env.REX_SESSION ~= nil or vim.env.TERM == "xterm-rex") and vim.fn.executable("pbcopy") == 0 then
+elseif (vim.env.REX_BLOCK ~= nil or vim.env.TERM == "xterm-rex") and vim.fn.executable("pbcopy") == 0 then
 	-- Rex panes on a remote host accept OSC 52 writes but never answer
 	-- read-back queries, so a normal OSC 52 provider (or nvim's
 	-- auto-detected one) hangs for ~10s on any paste. Mirror yanks instead,
 	-- and paste from the system clipboard with the terminal's own paste
 	-- (cmd-v in Rex). Skipped on macOS, where rex panes have pbcopy/pbpaste.
-	-- TERM=xterm-rex also catches ssh sessions started from a Rex pane
-	-- (TERM is forwarded over ssh, REX_SESSION is not).
+	-- REX_BLOCK identifies a Rex pane; TERM=xterm-rex also catches ssh
+	-- sessions started from one (TERM is forwarded over ssh, REX_BLOCK is
+	-- not).
 	--
 	-- TODO: undo this once Rex supports OSC 52 read-back (paste queries);
 	-- the plain OSC 52 provider above can then be used in Rex panes too.
