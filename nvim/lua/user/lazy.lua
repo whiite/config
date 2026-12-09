@@ -756,6 +756,11 @@ require("lazy").setup({
 		config = function()
 			require("conform").setup({
 				formatters = {
+					biome = {
+						-- NixOS can't run dynamically linked binaries in node_modules
+						-- Always use `biome` in $PATH
+						command = "biome",
+					},
 					prettierd = {
 						inherit = "prettierd",
 						-- prettierd's own cwd() resolves the prettier root by searching upward
