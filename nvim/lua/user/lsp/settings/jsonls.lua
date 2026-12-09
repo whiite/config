@@ -180,6 +180,7 @@ vim.lsp.config("jsonls", {
 	settings = {
 		json = {
 			schemas = schemas,
+			validate = { enable = true },
 		},
 	},
 	setup = {
