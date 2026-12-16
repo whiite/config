@@ -1,21 +1,23 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/deepseek-v4.1-flash:cloud",
-  "small_model": "ollama/gemma4:31b-cloud",
+  "model": "ollama/deepseek-v4.1-flash:1214-cloud",
   "lsp": true,
-  "agent": {
+  "agents": {
     "plan": {
       "model": "ollama/glm-5.4:cloud"
     },
     "build": {
-      "model": "ollama/deepseek-v4.1-flash:cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
+    },
+    "title": {
+      "model": "ollama/gemma4:31b-cloud"
     }
   },
-  "provider": {
+  "providers": {
     "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "Ollama local",
-      "options": {
+      "settings": {
         "baseURL": "http://eldin:11434/v1"
       },
       "models": {
@@ -31,7 +33,7 @@
         "glm-5.3-flash:cloud": {
           "name": "GLM-5.3 Flash"
         },
-        "deepseek-v4.1-flash:cloud": {
+        "deepseek-v4.1-flash:1214-cloud": {
           "name": "Deepseek v4.1 Flash"
         }
       }
