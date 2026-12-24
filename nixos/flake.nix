@@ -31,7 +31,7 @@
           # Declaratively manage the disk layout; generates fileSystems config.
           disko.nixosModules.disko
           ./disko.nix
-          # Rex beta
+          # Rex
           rex.nixosModules.default
 
           (
@@ -143,8 +143,6 @@
                 layout = "gb";
                 variant = "colemak";
               };
-
-              # Rex beta
               services.rex.loginServer = {
                 enable = true;
                 accounts."${username}".principals = [ "tailscale:liamail4@gmail.com" ];
